@@ -4,22 +4,16 @@ package personajes;
  * Superclase abstracta que unifica a Personaje y Enemigo bajo un contrato polimórfico común
  */
 public abstract class Personaje {
-    protected  String nombre;
+    protected String nombre;
     protected int vidaActual;
     protected int vidaMaxima;
     protected int nivel;
 
     public Personaje(String nombre, int vidaMaxima, int nivel) {
-        if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre no puede estar vacío");
-        }
-        if (vidaMaxima <= 0 || nivel <= 0) {
-            throw new IllegalArgumentException("La vida máxima y el nivel deben ser mayores a 0");
-        }
-        this.nombre = nombre;
-        this.vidaMaxima = vidaMaxima;
+        setNombre(nombre);
+        setVidaMaxima(vidaMaxima);
         this.vidaActual = vidaMaxima;
-        this.nivel = nivel;
+        setNivel(nivel);
     }
 
     /**
@@ -81,6 +75,13 @@ public abstract class Personaje {
         return nombre;
     }
 
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
+        }
+        this.nombre = nombre;
+    }
+
     public int getVidaActual() {
         return vidaActual;
     }
@@ -89,7 +90,21 @@ public abstract class Personaje {
         return vidaMaxima;
     }
 
+    public void setVidaMaxima(int vidaMaxima) {
+        if (vidaMaxima <= 0) {
+            throw new IllegalArgumentException("La vida máxima debe ser mayor a 0");
+        }
+        this.vidaMaxima = vidaMaxima;
+    }
+
     public int getNivel() {
         return nivel;
+    }
+
+    public void setNivel(int nivel) {
+        if (nivel <= 0) {
+            throw new IllegalArgumentException("El nivel debe ser mayor a 0");
+        }
+        this.nivel = nivel;
     }
 }

@@ -43,9 +43,29 @@ public abstract class Jugador extends Personaje {
         super.recibirDano(dano);
 
         if (estabaVivo && !estaVivo()) {
-            // jugador derrotado
-            // inventario desaparece y objetos caidos
+            destruirInventario();
         }
+    }
+
+    private void destruirInventario() {
+        if (this.inventario != null) {
+            List<Objeto> objetosCaidos = this.inventario.extraerTodosAlDestruir();
+            if (this.mazmorraActual != null) {
+                // soltar objetos
+            }
+            this.inventario = null;
+            this.armaEquipada = null;
+        }
+    }
+
+    public void usarObjeto(Objeto objeto) {
+        if (!estaVivo() || inventario == null) {
+            throw new IllegalStateException("Un jugador eliminado no puede usar objetos");
+        }
+        if (!inventario.listarContenido().contains(objeto)) {
+            throw new IllegalArgumentException("El objeto no se encuentra en el inventario de " + nombre);
+        }
+        objeto.usar(this);
     }
 
     public void equiparArma(Arma arma) {

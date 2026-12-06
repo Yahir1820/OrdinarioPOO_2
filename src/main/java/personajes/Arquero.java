@@ -1,15 +1,12 @@
 package personajes;
 
 public class Arquero extends Jugador {
-    private final int punteria;
+    private int punteria;
     private int flechas;
 
     public Arquero(String nombre, int vidaMaxima, int nivel, int capacidadInventario, int punteria, int flechas) {
         super(nombre, vidaMaxima, nivel, capacidadInventario);
-        if (punteria < 0) {
-            throw new IllegalArgumentException("La punteria no puede ser menor que 0");
-        }
-        this.punteria = punteria;
+        setPunteria(punteria);
         setFlechas(flechas);
     }
 
@@ -26,15 +23,24 @@ public class Arquero extends Jugador {
         return punteria;
     }
 
+    public void setPunteria(int punteria) {
+        if (punteria < 0) {
+            throw new IllegalArgumentException("La punteria no puede ser menor que 0");
+        }
+        this.punteria = punteria;
+    }
+
     public int getFlechas() {
         return flechas;
     }
 
     public void setFlechas(int flechas) {
-        if (flechas >= 0) {
-            this.flechas = flechas;
-        } else {
+        if (flechas < 0) {
             this.flechas = 0;
+        } else if (flechas > 100) {
+            this.flechas = 100;
+        } else {
+            this.flechas = flechas;
         }
     }
 }
