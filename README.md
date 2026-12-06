@@ -31,4 +31,5 @@ El criterio de herencia sería "es un", ya que un Jugador **es un** Personaje, a
 1. Ambigüedad 1: La lectura indica que al morir un personaje su inventario desaparece y "los objetos que contenía caen al suelo del mapa", pero no especifica que haya un Mapa o que pasa después con esos objetos.
 2. Ambiguedad 2: Menciona que las armas tienen un daño base, pero en las fórmulas de ataque solo se mencionan fuerza, maná/poder mágico y puntería/flechas.
 
-
+## Sección 2: Diagrama UML
+![UML_ExamenPOO.png](documentos/UML_ExamenPOO.png)
