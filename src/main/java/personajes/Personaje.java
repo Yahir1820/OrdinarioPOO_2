@@ -1,7 +1,7 @@
-package Personajes;
+package personajes;
 
 /**
- * Superclase abstracta que unifica a Personaje y Enemigo bajo un contrato polimórfico común.
+ * Superclase abstracta que unifica a Personaje y Enemigo bajo un contrato polimórfico común
  */
 public abstract class Personaje {
     protected  String nombre;
@@ -33,20 +33,6 @@ public abstract class Personaje {
         this.vidaActual -= dano;
         if (this.vidaActual < 0) {
             this.vidaActual = 0;
-        }
-    }
-
-    /**
-     * Restaura puntos de vida sin superar la vida máxima
-     * @param cantidad puntos de vida a restaurar
-     */
-    public void curar(int cantidad) {
-        if (cantidad <= 0 || !estaVivo()) {
-            return;
-        }
-        this.vidaActual += cantidad;
-        if (this.vidaActual > this.vidaMaxima) {
-            this.vidaActual = this.vidaMaxima;
         }
     }
 
