@@ -42,8 +42,11 @@ public class Mago extends Jugador {
 
     public void setManaMaximo(int manaMaximo) {
         if (manaMaximo < 0) {
-            throw new IllegalArgumentException("El mana maximo no puede ser menor que 0");
+            throw new IllegalArgumentException("El maná máximo no puede ser menor que 0");
         }
         this.manaMaximo = manaMaximo;
+        if (manaActual > manaMaximo) {
+            manaActual = manaMaximo;
+        }
     }
 }

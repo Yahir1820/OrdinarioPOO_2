@@ -11,7 +11,10 @@ public abstract class Objeto {
 
     public Objeto(String nombre, int peso) {
         setNombre(nombre);
-        setPeso(peso);
+        if (peso <= 0) {
+            throw new IllegalArgumentException("El peso del objeto debe ser positivo");
+        }
+        this.peso = peso;
     }
 
     /**
@@ -33,13 +36,6 @@ public abstract class Objeto {
 
     public int getPeso() {
         return peso;
-    }
-
-    public void setPeso(int peso) {
-        if (peso <= 0) {
-            throw new IllegalArgumentException("El peso del objeto debe ser positivo");
-        }
-        this.peso = peso;
     }
 
     @Override

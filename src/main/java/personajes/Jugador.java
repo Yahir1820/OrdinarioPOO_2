@@ -51,7 +51,7 @@ public abstract class Jugador extends Personaje {
         if (this.inventario != null) {
             List<Objeto> objetosCaidos = this.inventario.extraerTodosAlDestruir();
             if (this.mazmorraActual != null) {
-                // soltar objetos
+                this.mazmorraActual.soltarObjetos(objetosCaidos);
             }
             this.inventario = null;
             this.armaEquipada = null;
@@ -69,6 +69,15 @@ public abstract class Jugador extends Personaje {
     }
 
     public void equiparArma(Arma arma) {
+        if (arma == null) {
+            throw new IllegalArgumentException("El arma no puede ser nula");
+        }
+        if (!estaVivo() || inventario == null) {
+            throw new IllegalStateException("Un jugador eliminado no puede equipar armas");
+        }
+        if (!inventario.listarContenido().contains(arma)) {
+            throw new IllegalArgumentException("El arma debe estar en el inventario del jugador");
+        }
         this.armaEquipada = arma;
     }
 
