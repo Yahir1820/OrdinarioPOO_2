@@ -142,3 +142,8 @@ Comprueba que la `Mazmorra` ejecute el combate y almacene en `RegistroCombate` e
 
 #### 6. Historial de combates
 ![consola_6](docs/capturas/consola_6.png)
+
+
+## Video
+
+[Video examen](https://uvmx-my.sharepoint.com/:v:/g/personal/zs25018113_estudiantes_uv_mx/IQAqVwPtS6GDTJmoPuwnjb38AfPZbBf4QOLnymfmyUECSrg?e=Pc2Yz9)
