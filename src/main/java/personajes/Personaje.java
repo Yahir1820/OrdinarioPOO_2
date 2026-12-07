@@ -107,4 +107,9 @@ public abstract class Personaje {
         }
         this.nivel = nivel;
     }
+
+    @Override
+    public String toString() {
+        return nombre;
+    }
 }

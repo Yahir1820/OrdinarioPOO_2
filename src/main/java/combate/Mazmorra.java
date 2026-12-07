@@ -176,4 +176,8 @@ public class Mazmorra {
     public String getNombre() {
         return nombre;
     }
+
+    public List<Enemigo> getEnemigos() {
+        return Collections.unmodifiableList(enemigos);
+    }
 }

@@ -16,7 +16,6 @@ class AtaqueTest {
         Dragon dragon = new Dragon("Dragón", 200, 5, 25);
 
         assertTrue(dragon.calcularAtaque() > orco.calcularAtaque());
-
         assertEquals(26, guerrero.atacar(dragon));
         assertEquals(32, mago.atacar(dragon));
         assertEquals(0, mago.atacar(dragon));

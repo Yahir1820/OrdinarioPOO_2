@@ -48,7 +48,7 @@ public class Main {
         try {
             guerrero.getInventario().agregar(new Arma("Martillo Colosal", 6, 25));
         } catch (CapacidadExcedidaException e) {
-            System.out.println("  -> Excepción capturada: " + e.getMessage());
+            System.out.println("\n-> Excepción capturada: " + e.getMessage());
         }
 
         // equipo y mazmorra
@@ -57,16 +57,20 @@ public class Main {
         equipo.agregarMiembro(guerrero);
         equipo.agregarMiembro(mago);
         equipo.agregarMiembro(arquero);
+        System.out.println(equipo.getNombre());
+        System.out.println(equipo.getMiembros());
+
+        Orco orco = new Orco("Jefe Orco", 90, 2, 16);
+        Dragon dragon = new Dragon("Dragón Ancestral", 260, 5, 18);
+        Mazmorra mazmorra = new Mazmorra("Caverna de Ceniza", equipo, List.of(orco, dragon));
+        System.out.println(mazmorra.getNombre());
+        System.out.println(mazmorra.getEnemigos());
 
         try {
             equipo.agregarMiembro(new Guerrero("Princesa Futura 'Princesa de Kanterbury'", 120, 2, 10, 18));
         } catch (EquipoLlenoException e) {
             System.out.println("Excepción capturada: " + e.getMessage());
         }
-
-        Orco orco = new Orco("Jefe Orco", 90, 2, 16);
-        Dragon dragon = new Dragon("Dragón Ancestral", 260, 5, 18);
-        Mazmorra mazmorra = new Mazmorra("Caverna de Ceniza", equipo, List.of(orco, dragon));
 
         // combate por rondas y uso de poción
         System.out.println("\n[3] Combate en '" + mazmorra.getNombre() + "':");
